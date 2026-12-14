@@ -9,19 +9,36 @@ OBJECTS
 ========
 
 Background
-green
+pink
+
 
 Target
-darkblue
+darkblue white
+00000
+00100
+01110
+00100
+00000
 
 Wall
-brown
+black lightred white
+01100
+10110
+11011
+01101
+00110
+
 
 Player
 blue
 
 Crate
-orange
+orange lightbrown
+00111
+00001
+10101
+10000
+11100
 
 GlassCrate
 white lightblue
@@ -863,18 +880,37 @@ all TargetRed on GlassCrateRed
 LEVELS
 =======
 
-#########
+(Tutorial de cajas y laser)
+#########	
 #...2...#
 #p*.....o
 #.......#
 #########
 
+(Tutorial de que el laser se puede empujar)
 #########
 #...2...#
 #p...#..o
 #.......#
 #########
 
+(Tutorial de puertas)
+#####o#
+#...0\#
+#1....#
+#..*..#
+#p....#
+#######
+
+(Intro a espejos y cubos de vidrio)
+####y#####
+#......#o#
+#.....u#.#
+#.:*.7.ad#
+#p.......#
+##########
+
+(Que el jugador practique la manipulacion de espejos)
 #########
 #.p....##
 #.....u##
@@ -885,6 +921,7 @@ LEVELS
 #......##
 #########
 
+(Aumento de complejidad de uso de muchos tipos espejos + primeros pasos en el sistema de quimica)
 ####o#######
 ##.ad#######
 ##.#p.2.y..#
@@ -895,17 +932,31 @@ LEVELS
 #..........#
 ############
 
+(Obligar al jugador a usar sistema de quimica y teñido de vidrio, y enseñar sistema de "socoban de vidrio azul")
+########
+#......#
+#...y..#
+#......#
+h....*po
+#......#
+#..4...#
+#......#
+########
+
+(Obligar al jugador a usar sistema de quimica y teñido de vidrio de manera diferente, para enseñar "socoban de vidrio rojo")
 #########
-#.p....##
-#.....u##
-#.7....##
-#......a#
-#.8....so
-#......##
-#......##
+#.......#
+#.p*....#
+#..5.#..#
+#t...#..#
+#....#..g
+#1...#..o
+#....#..#
+#.......#
+#.......#
 #########
 
-
+(Desafiar al jugador teniendo que usar los sistemas de quimica, espejos y teñido al mismo tiempo)
 #########
 #.......#
 #..6.7..#
@@ -917,6 +968,7 @@ t.......#
 #.......#
 ##h#o#g##
 
+(Desafiar al jugador teniendo que usar los sistemas de quimica, espejos, teñido y mover los lasers al mismo tiempo)
 ##########
 #p..y....#
 #........#
@@ -938,6 +990,7 @@ t.......#
 #####a6.i..#
 ############)
 
+(Socoban y apertura de puerta con lazer al mismo tiempo)
 ###2###
 #.....#
 #...*.#
@@ -947,14 +1000,13 @@ t.......#
 ###0\##
 ####o##
 
-#########
-#.......#
-#.p*....#
-#..5.#..#
-#t...#..#
-#....#..g
-#1...#..o
-#....#..#
-#.......#
-#.......#
-#########
+#####
+#p..#
+#.6.#
+#.8.#
+#...#
+#.0\#
+1.#o#
+#####
+
+
