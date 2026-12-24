@@ -1,5 +1,5 @@
-title My Game
-author My Name Here
+title Chemical laser
+author MiloGames
 homepage www.puzzlescript.net
 
 run_rules_on_level_start
@@ -19,6 +19,25 @@ darkblue white
 01110
 00100
 00000
+
+LockedTarget1
+darkblue black
+00000
+00100
+01110
+00100
+00000
+
+LockedTarget2
+darkblue black
+00000
+00100
+01110
+00100
+00000
+
+CountedPurple
+transparent
 
 Wall
 black lightred white
@@ -74,6 +93,14 @@ Darkblue Blue
 
 TargetRed
 Darkblue Red
+11111
+10001
+10001
+10001
+11111
+
+TargetPurple
+Darkblue purple
 11111
 10001
 10001
@@ -726,6 +753,10 @@ i = LaserU2
 
 H = TargetBlue
 G = TargetRed
+x = TargetPurple
+- = LockedTarget1
+¨ = LockedTarget2
+ñ = CountedPurple
 
 =======
 SOUNDS
@@ -737,7 +768,7 @@ COLLISIONLAYERS
 
 Background 
 (LaserSpawnLeft, LaserSpawnRight, LaserSpawnUp, LaserSpawnDown)
-Target, (LaserLeft, InvisibleArrow, LaserRight, LaserUp, LaserDown), TargetBlue, TargetRed
+Target, (LaserLeft, InvisibleArrow, LaserRight, LaserUp, LaserDown), TargetBlue, TargetRed, TargetPurple, LockedTarget1, LockedTarget2
 DoorOn, DoorOn2
 Player, Wall, Crate, (MirrorA) LaserR, LaserD, LaserL, LaserU, Mirror, breaker, DoorOffV, DoorOffH, GlassCrate, Laser2, DoorOffV2, DoorOffH2, GlassCrateBlue, GlassCrateRed
 
@@ -753,6 +784,8 @@ BeamLU BeamLU2 BeamLU3
 BeamUL BeamUL2 BeamUL3
 BeamRU BeamRU2 BeamRU3
 BeamUR BeamUR2 BeamUR3
+
+CountedPurple
 
 ======
 RULES
@@ -868,13 +901,31 @@ late [Player beam2] -> restart
 late [Beam2 GlassCrate] -> [GlassCrateBlue]
 late [Beam GlassCrate] -> [GlassCrateRed]
 
+Late [GlassCrateRed TargetRed] -> [GlassCrateRed TargetPurple]
+Late [GlassCrateBlue TargetBlue] -> [GlassCrateBlue TargetPurple]
+
+
+
+
+late [ TargetPurple | LockedTarget1 ] -> [ TargetPurple | Target ]
+
+
+random late [ TargetPurple NO CountedPurple | LockedTarget2 ] -> [ TargetPurple CountedPurple | LockedTarget2 ]
+
+
+late [ TargetPurple NO CountedPurple | LockedTarget2 ] -> [ TargetPurple CountedPurple | Target ]
+
+
+late [ CountedPurple ] -> [ ]
+
+
 ==============
 WINCONDITIONS
 ==============
 
 all Target on Player
-all TargetBlue on GlassCrateblue
-all TargetRed on GlassCrateRed
+no Targetblue
+no Targetred
 
 =======
 LEVELS
@@ -921,6 +972,16 @@ LEVELS
 #......##
 #########
 
+(Enseñar al jugador a construir sistemas de espejos antes de empujarlos contra un laser)
+######
+#p...#
+#.6..#
+#.8..#
+#..*.#
+#..0\#
+1.##o#
+######
+
 (Aumento de complejidad de uso de muchos tipos espejos + primeros pasos en el sistema de quimica)
 ####o#######
 ##.ad#######
@@ -932,16 +993,47 @@ LEVELS
 #..........#
 ############
 
+
+(Enseñar al jugador vidrio teñido socoban)
+#######
+#p.*..-
+#...*.h
+#...*.#
+#.*k.*#
+#.**..#
+#######
+
+(Enseñar al jugador que tiene que teñir vidrio)
+######
+#....#
+#.p..#
+#*.:*#
+t....#
+#....3
+#....#
+##-g##
+
+
 (Obligar al jugador a usar sistema de quimica y teñido de vidrio, y enseñar sistema de "socoban de vidrio azul")
 ########
+#.....##
+#.....u#
+#.....##
+h....###
+-....###
+#....4p#
+#....###
+########
+
+(########
 #......#
 #...y..#
 #......#
-h....*po
-#......#
+h....*p#
+-......#
 #..4...#
 #......#
-########
+########)
 
 (Obligar al jugador a usar sistema de quimica y teñido de vidrio de manera diferente, para enseñar "socoban de vidrio rojo")
 #########
@@ -950,7 +1042,7 @@ h....*po
 #..5.#..#
 #t...#..#
 #....#..g
-#1...#..o
+#1...#..-
 #....#..#
 #.......#
 #.......#
@@ -966,14 +1058,14 @@ t.......#
 #.......3
 #.......#
 #.......#
-##h#o#g##
+###h¨g###
 
 (Desafiar al jugador teniendo que usar los sistemas de quimica, espejos, teñido y mover los lasers al mismo tiempo)
 ##########
 #p..y....#
 #........#
 #...*....h
-#.:.*....o
+#.:.*....¨
 #........g
 #...4....#
 ##########
@@ -991,22 +1083,17 @@ t.......#
 ############)
 
 (Socoban y apertura de puerta con lazer al mismo tiempo)
-###2###
-#.....#
-#...*.#
-#.....g
-#.:*.p#
-#.....#
-###0\##
-####o##
+###2#####
+#.....###
+#...*.###
+#.....g-#
+#.:*.p#.#
+#.....#.#
+###0\##.#
+####....#
+#########
 
-#####
-#p..#
-#.6.#
-#.8.#
-#...#
-#.0\#
-1.#o#
-#####
+
+
 
 
