@@ -962,6 +962,14 @@ LEVELS
 #....##
 ###i###
 
+(tutorial vidrio)
+####2###
+#......#
+#p..*..#
+#.:....#
+#...0\.#
+#####o##
+
 (Intro a espejos y cubos de vidrio)
 ####y#####
 #......#o#
