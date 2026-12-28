@@ -9,7 +9,7 @@ OBJECTS
 ========
 
 Background
-pink
+#388F72
 
 
 Target
@@ -40,16 +40,37 @@ CountedPurple
 transparent
 
 Wall
-black lightred white
+black #9D57B5 white
 01100
 10110
 11011
 01101
 00110
 
+Wall2
+green lightred white lightgreen
+03330
+03130
+01210
+03130
+03330
+
 
 Player
-blue
+lightgreen Red
+..1..
+00000
+.000.
+.0.0.
+.0.0.
+
+(Player
+lightgreen Red
+00000
+01010
+00000
+01110
+00000)
 
 Crate
 orange lightbrown
@@ -145,7 +166,7 @@ RED
 (Prueba robo)
 
 DoorOffV
-white lightred black
+orange lightred black
 00100
 2.2.2
 2.2.2
@@ -153,7 +174,7 @@ white lightred black
 00100
 
 DoorOffH
-white lightred black
+orange lightred black
 02220
 0...0
 12221
@@ -161,7 +182,7 @@ white lightred black
 02220
 
 DoorOnV
-white red black
+orange red black
 00100
 .....
 .....
@@ -169,7 +190,7 @@ white red black
 00100
 
 DoorOnH
-white red black
+orange red black
 0...0
 0...0
 1...1
@@ -177,7 +198,7 @@ white red black
 0...0
 
 BoltedOff
-white lightred
+orange lightred
 00100
 01110
 11011
@@ -185,7 +206,7 @@ white lightred
 00100
 
 BoltedOn
-white red
+orange red
 00100
 01110
 11011
@@ -195,7 +216,7 @@ white red
 (Botones y puertas azules)
 
 DoorOffV2
-white lightblue black
+orange lightblue black
 00100
 2.2.2
 2.2.2
@@ -203,7 +224,7 @@ white lightblue black
 00100
 
 DoorOffH2
-white Lightblue black
+orange Lightblue black
 02220
 0...0
 12221
@@ -211,7 +232,7 @@ white Lightblue black
 02220
 
 DoorOnV2
-white Blue black
+orange Blue black
 00100
 .....
 .....
@@ -219,7 +240,7 @@ white Blue black
 00100
 
 DoorOnH2
-white Blue black
+orange Blue black
 0...0
 0...0
 1...1
@@ -227,7 +248,7 @@ white Blue black
 0...0
 
 BoltedOff2
-white lightblue
+orange lightblue
 00100
 01110
 11011
@@ -235,7 +256,7 @@ white lightblue
 00100
 
 BoltedOn2
-white Blue
+orange Blue
 00100
 01110
 11011
@@ -342,36 +363,36 @@ red
 ..0..
 
 LaserR
-gray red
-000..
-0000.
+orange red lightbrown
+220..
+2000.
 00111
-0000.
-000..
+2000.
+220..
 
 LaserD
-gray red
-00000
-00000
+orange red lightbrown
+22022
+20002
 00100
 .010.
 ..1..
 
 LaserL
-gray red
-..000
-.0000
+orange red lightbrown
+..022
+.0002
 11100
-.0000
-..000
+.0002
+..022
 
 LaserU
-gray red
+orange red lightbrown
 ..1..
 .010.
 00100
-00000
-00000
+20002
+22022
 
 (LASER NUEVO PRUEBA)
 
@@ -473,36 +494,36 @@ blue
 ..0..
 
 LaserR2
-gray blue
-000..
-0000.
+orange blue lightbrown
+220..
+2000.
 00111
-0000.
-000..
+2000.
+220..
 
 LaserD2
-gray blue
-00000
-00000
+orange blue lightbrown
+22022
+20002
 00100
 .010.
 ..1..
 
 LaserL2
-gray blue
-..000
-.0000
+orange blue lightbrown
+..022
+.0002
 11100
-.0000
-..000
+.0002
+..022
 
 LaserU2
-gray blue
+orange blue lightbrown
 ..1..
 .010.
 00100
-00000
-00000
+20002
+22022
 
 (Laser3 purbea)
 
@@ -634,36 +655,36 @@ white
 0....)
 
 MirrorTR
-gray lightblue
-00000
-10000
-11000
-11100
-11110
+lightbrown lightblue darkgray orange
+00333
+22223
+11123
+22120
+02120
 
 MirrorBR
-gray lightblue
-11110
-11100
-11000
-10000
-00000
+lightbrown lightblue darkgray orange
+02120
+22120
+11123
+22223
+00333
 
 MirrorBL
-gray lightblue
-01111
-00111
-00011
-00001
-00000
+lightbrown lightblue darkgray orange
+32120
+32122
+32111
+02222
+00333
 
 MirrorTL
-gray lightblue
-00000
-00001
-00011
-00111
-01111
+lightbrown lightblue darkgray orange
+00333
+02222
+32111
+32122
+32120
 
 
 =======
@@ -697,7 +718,7 @@ BeamU3 = BeamDU3 or BeamRU3 or BeamLU3
 
 Mirror = MirrorTR or MirrorBR or MirrorBL or MirrorTL
 
-Object = Wall or Crate or Laser or Mirror OR  DoorOffV or DoorOffH or Laser2 or DoorOffV2 or DoorOffH2
+Object = Wall or Crate or Laser or Mirror OR  DoorOffV or DoorOffH or Laser2 or DoorOffV2 or DoorOffH2 or Wall2
 
 DoorOn = DoorOnH or DoorOnV
 DoorOn2 = DoorOnH2 or DoorOnV2
@@ -709,6 +730,7 @@ Pushable = Crate or Mirror or Laser or GlassCrate or laser2 or GlassCrateBlue or
 
 . = Background
 # = Wall
+¿ = Wall2
 P = Player
 * = Crate
 @ = Crate and Target
@@ -770,7 +792,7 @@ Background
 (LaserSpawnLeft, LaserSpawnRight, LaserSpawnUp, LaserSpawnDown)
 Target, (LaserLeft, InvisibleArrow, LaserRight, LaserUp, LaserDown), TargetBlue, TargetRed, TargetPurple, LockedTarget1, LockedTarget2
 DoorOn, DoorOn2
-Player, Wall, Crate, (MirrorA) LaserR, LaserD, LaserL, LaserU, Mirror, breaker, DoorOffV, DoorOffH, GlassCrate, Laser2, DoorOffV2, DoorOffH2, GlassCrateBlue, GlassCrateRed
+Player, Wall, Wall2, Crate, (MirrorA) LaserR, LaserD, LaserL, LaserU, Mirror, breaker, DoorOffV, DoorOffH, GlassCrate, Laser2, DoorOffV2, DoorOffH2, GlassCrateBlue, GlassCrateRed
 
 BeamLR BeamLR2 BeamLR3
 BeamRL BeamRL2 BeamRL3
@@ -964,10 +986,11 @@ LEVELS
 
 (tutorial vidrio)
 ####2###
+#p.....#
+#.:.*..#
 #......#
-#p..*..#
-#.:....#
-#...0\.#
+#......#
+####0\##
 #####o##
 
 (Intro a espejos y cubos de vidrio)
@@ -1078,14 +1101,24 @@ t.......#
 ###h¨g###
 
 (Desafiar al jugador teniendo que usar los sistemas de quimica, espejos, teñido y mover los lasers al mismo tiempo)
-##########
+(##########
 #p..y....#
 #........#
 #...*....h
 #.:.*....¨
 #........g
 #...4....#
+##########)
+
 ##########
+#p..y....#
+#........#
+#...*....h
+#1..*....¨
+#........g
+#...i....#
+##########
+
 
 
 (############
