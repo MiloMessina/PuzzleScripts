@@ -74,35 +74,35 @@ lightgreen Red
 
 Crate
 orange lightbrown
-00111
-00001
+11111
+10001
 10101
-10000
-11100
+10001
+11111
 
 GlassCrate
-white lightblue
-.1..1
-..1..
-1..1.
-.1..1
-..1..
+white lightblue lightbrown
+1..11
+11..1
+.11..
+..11.
+1..11
 
 GlassCrateBlue
 white blue
-.1..1
-..1..
-1..1.
-.1..1
-..1..
+1..11
+11..1
+.11..
+..11.
+1..11
 
 GlassCrateRed
 white red
-.1..1
-..1..
-1..1.
-.1..1
-..1..
+1..11
+11..1
+.11..
+..11.
+1..11
 
 TargetBlue
 Darkblue Blue
@@ -123,9 +123,9 @@ Darkblue Red
 TargetPurple
 Darkblue purple
 11111
-10001
-10001
-10001
+11111
+11111
+11111
 11111
 
 
@@ -166,7 +166,7 @@ RED
 (Prueba robo)
 
 DoorOffV
-orange lightred black
+lightbrown lightred black
 00100
 2.2.2
 2.2.2
@@ -174,7 +174,7 @@ orange lightred black
 00100
 
 DoorOffH
-orange lightred black
+lightbrown lightred black
 02220
 0...0
 12221
@@ -182,7 +182,7 @@ orange lightred black
 02220
 
 DoorOnV
-orange red black
+lightbrown red black
 00100
 .....
 .....
@@ -190,7 +190,7 @@ orange red black
 00100
 
 DoorOnH
-orange red black
+lightbrown red black
 0...0
 0...0
 1...1
@@ -198,15 +198,15 @@ orange red black
 0...0
 
 BoltedOff
-orange lightred
-00100
+lightbrown lightred red
+20102
 01110
 11011
 01110
-00100
+20102
 
 BoltedOn
-orange red
+lightbrown red
 00100
 01110
 11011
@@ -216,7 +216,7 @@ orange red
 (Botones y puertas azules)
 
 DoorOffV2
-orange lightblue black
+lightbrown lightblue black
 00100
 2.2.2
 2.2.2
@@ -224,7 +224,7 @@ orange lightblue black
 00100
 
 DoorOffH2
-orange Lightblue black
+lightbrown Lightblue black
 02220
 0...0
 12221
@@ -232,7 +232,7 @@ orange Lightblue black
 02220
 
 DoorOnV2
-orange Blue black
+lightbrown Blue black
 00100
 .....
 .....
@@ -240,7 +240,7 @@ orange Blue black
 00100
 
 DoorOnH2
-orange Blue black
+lightbrown Blue black
 0...0
 0...0
 1...1
@@ -248,15 +248,15 @@ orange Blue black
 0...0
 
 BoltedOff2
-orange lightblue
-00100
+lightbrown lightblue blue
+20102
 01110
 11011
 01110
-00100
+20102
 
 BoltedOn2
-orange Blue
+lightbrown Blue
 00100
 01110
 11011
@@ -784,6 +784,13 @@ x = TargetPurple
 SOUNDS
 =======
 
+sfx0 83526901 (Death)
+sfx1 81909507 (Push)
+sfx2 45079908 (Door unlocked)
+sfx3 60920903 (Glass on slot)
+sfx4 44471903 (exit unlocked)
+(sfx5 35439501 (Laser touches laser))
+
 ================
 COLLISIONLAYERS
 ================
@@ -813,9 +820,9 @@ CountedPurple
 RULES
 ======
 
-[ > Player | Pushable ] -> [ > Player | > Pushable ]
+[ > Player | Pushable ] -> [ > Player | > Pushable ] sfx1
 
-[ > Pushable | Pushable ] -> [ > Pushable | > Pushable ]
+[ > Pushable | Pushable ] -> [ > Pushable | > Pushable ] sfx1
 
 (Laser movement old)
 ([ stationary LaserLeft ] -> [ left LaserLeft ]
@@ -907,35 +914,35 @@ late Right [ BeamR3 | no Object ] -> [ BeamR3 | BeamLR3 ]
 +late Down [ BeamD3 | BoltedOff ] -> [ BeamD3 | BoltedOn ]
 +late Down [ BoltedOff | BeamU3 ] -> [ BoltedOn | BeamU3 ]
 
-+late Vertical [ BoltedOn | DoorOffV ] -> [ BoltedOn | DoorOnV ]
-+late Horizontal[BoltedOn | DoorOffH ] -> [ BoltedOn | DoorOnH ]
++late Vertical [ BoltedOn | DoorOffV ] -> [ BoltedOn | DoorOnV ] sfx2
++late Horizontal[BoltedOn | DoorOffH ] -> [ BoltedOn | DoorOnH ] sfx2
 
-+late Vertical [ BoltedOn2 | DoorOffV2 ] -> [ BoltedOn2 | DoorOnV2 ]
-+late Horizontal[BoltedOn2 | DoorOffH2 ] -> [ BoltedOn2 | DoorOnH2 ]
++late Vertical [ BoltedOn2 | DoorOffV2 ] -> [ BoltedOn2 | DoorOnV2 ] sfx2
++late Horizontal[BoltedOn2 | DoorOffH2 ] -> [ BoltedOn2 | DoorOnH2 ] sfx2
 
 late [Beam2 Beam] -> [GlassCrate]
 
 late [crate beam] -> [Crate]
 late [crate Beam2] -> [Crate]
-late [Player beam] -> restart
-late [Player beam2] -> restart
+late [Player beam] -> restart sfx0
+late [Player beam2] -> restart sfx0
 
 late [Beam2 GlassCrate] -> [GlassCrateBlue]
 late [Beam GlassCrate] -> [GlassCrateRed]
 
-Late [GlassCrateRed TargetRed] -> [GlassCrateRed TargetPurple]
-Late [GlassCrateBlue TargetBlue] -> [GlassCrateBlue TargetPurple]
+Late [GlassCrateRed TargetRed] -> [GlassCrateRed TargetPurple] sfx3
+Late [GlassCrateBlue TargetBlue] -> [GlassCrateBlue TargetPurple] sfx3
 
 
 
 
-late [ TargetPurple | LockedTarget1 ] -> [ TargetPurple | Target ]
+late [ TargetPurple | LockedTarget1 ] -> [ TargetPurple | Target ] sfx4
 
 
 random late [ TargetPurple NO CountedPurple | LockedTarget2 ] -> [ TargetPurple CountedPurple | LockedTarget2 ]
 
 
-late [ TargetPurple NO CountedPurple | LockedTarget2 ] -> [ TargetPurple CountedPurple | Target ]
+late [ TargetPurple NO CountedPurple | LockedTarget2 ] -> [ TargetPurple CountedPurple | Target ] sfx4
 
 
 late [ CountedPurple ] -> [ ]
@@ -1155,7 +1162,3 @@ t....6.a:.#
 #......####
 #......####
 ###g¨h#####
-
-
-
-
